@@ -1,26 +1,47 @@
 :root {
-  --paper: #f4f6f6;
-  --ink: #0f1f24;
-  --muted: #53656b;
-  --line: #d3dcde;
-  --trace: #d92d48;
+  color-scheme: dark light;
+  --paper: #0f0c22;
+  --surface: #181440;
+  --ink: #f2f0ff;
+  --muted: #a9a5cc;
+  --line: #2b2656;
+  --trace: #c8f53b;
+  --accent: #b79cff;
+  --trace-glow: drop-shadow(0 0 6px rgba(200, 245, 59, 0.55));
   --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --paper: #f7f6ff;
+    --surface: #eceaff;
+    --ink: #120e2e;
+    --muted: #55507a;
+    --line: #d9d5f5;
+    --trace: #ff3d71;
+    --accent: #5b3df5;
+    --trace-glow: none;
+  }
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--paper);
+  background:
+    radial-gradient(900px 500px at 8% -5%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(700px 420px at 100% 12%, color-mix(in srgb, var(--trace) 12%, transparent), transparent 70%),
+    var(--paper);
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.6;
 }
 a { color: inherit; }
+::selection { background: var(--trace); color: #0f0c22; }
 a:focus-visible, button:focus-visible {
-  outline: 3px solid var(--trace);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -65,6 +86,7 @@ a:focus-visible, button:focus-visible {
   stroke-width: 2.5;
   stroke-linejoin: round;
   stroke-linecap: round;
+  filter: var(--trace-glow);
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: draw 3.2s ease-out 0.3s forwards;
@@ -91,7 +113,8 @@ h2 {
   text-decoration: none;
 }
 .work-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1.2; }
-.work-list a:hover .work-title { text-decoration: underline; text-decoration-color: var(--trace); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.work-list a:hover { background: var(--surface); }
+.work-list a:hover .work-title { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .work-desc { color: var(--muted); }
 .work-meta { color: var(--muted); font-size: 0.95rem; text-align: right; }
 
@@ -134,6 +157,7 @@ h2 {
   text-align: center;
   color: var(--muted);
   margin: 24px 0;
+  background: var(--surface);
 }
 .back { display: inline-block; margin-top: 56px; }
 
