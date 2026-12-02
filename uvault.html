@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="uvault-ui.css">
 </head>
 <body>
   <header class="site-header">
@@ -56,10 +57,95 @@
 
       <section>
         <h2>The final design</h2>
-        <div class="prose"><p>What exists today: a PyQt5 desktop app with a screen to create a new vault, a screen to unlock an existing one with a master password, and a table for adding, editing, and removing entries. Data is encrypted with AES-GCM using a key derived from the master password with scrypt. The app can also generate passwords and PINs. EDIT: add screenshots of the current build, then show your redesigned screens and explain each decision.</p></div>
+        <div class="prose"><p>What exists today: a PyQt5 desktop app with a screen to create a new vault, a screen to unlock an existing one with a master password, and a table for adding, editing, and removing entries. Data is encrypted with AES-GCM using a key derived from the master password with scrypt. The app can also generate passwords and PINs, and I used Snyk static analysis during development to catch vulnerabilities. EDIT: add screenshots of the current build for a before and after. The redesigned screens are below.</p></div>
         <!-- EDIT: paste a Figma embed here. In Figma: Share > Get embed code. Example:
         <iframe style="border:1px solid #d3dcde" width="100%" height="520" src="https://embed.figma.com/..." allowfullscreen></iframe> -->
-        <div class="slot">Replace with your clickable Figma prototype or a short screen recording.</div>
+        <p class="uv-note-top">Redesign concept: static mockups, not the running app. The notes under each screen are draft design rationale. EDIT: rewrite them in your own words.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
+  </defs>
+</svg>
+
+<figure class="uv-fig">
+  <figcaption><strong>1. Unlock</strong>One field, one action. The screen says plainly that a forgotten master password cannot be recovered, so nobody finds that out too late.</figcaption>
+  <div class="uv-frame" aria-hidden="true">
+    <div class="uv-bar"><i></i><i></i><i></i><span>UVault</span></div>
+    <div class="uv-center">
+      <div class="uv-card">
+        <div class="uv-logo"><svg class="uv-ic"><use href="#i-lock"/></svg></div>
+        <h4>Welcome back</h4>
+        <p class="uv-sub">Enter your master password to unlock your vault.</p>
+        <span class="uv-label">Master password</span>
+        <div class="uv-input focus">••••••••••••<small>Show</small></div>
+        <div class="uv-btn">Unlock vault</div>
+        <div class="uv-link">Create a new vault</div>
+        <div class="uv-warn"><svg class="uv-ic"><use href="#i-info"/></svg><span>UVault cannot reset a forgotten master password.</span></div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<figure class="uv-fig">
+  <figcaption><strong>2. Your vault</strong>Search and filters on the left, details on the right. Passwords stay hidden until you ask, and a strength meter shows which ones need attention.</figcaption>
+  <div class="uv-frame" aria-hidden="true">
+    <div class="uv-bar"><i></i><i></i><i></i><span>UVault</span></div>
+    <div class="uv-split">
+      <div class="uv-list">
+        <div class="uv-search"><svg class="uv-ic"><use href="#i-search"/></svg>Search entries</div>
+        <div class="uv-chips"><span class="on">All</span><span>Weak</span><span>Recent</span></div>
+        <div class="uv-item on"><div class="uv-av a1">G</div><div><b>GitHub</b><small>krishna@example.com</small></div></div>
+        <div class="uv-item"><div class="uv-av a2">G</div><div><b>Google</b><small>krishna.raju@example.com</small></div></div>
+        <div class="uv-item"><div class="uv-av a3">S</div><div><b>Spotify</b><small>krishna_r</small></div></div>
+        <div class="uv-item"><div class="uv-av a4">A</div><div><b>Amazon</b><small>krishna@example.com</small></div></div>
+        <div class="uv-item"><div class="uv-av a1">N</div><div><b>Notion</b><small>krishna@example.com</small></div></div>
+        <div class="uv-item"><div class="uv-av a2">D</div><div><b>Dropbox</b><small>krishna@example.com</small></div></div>
+      </div>
+      <div class="uv-detail">
+        <div class="uv-head"><div class="uv-av a1">G</div><div><h4>GitHub</h4><small>github.com</small></div></div>
+        <div class="uv-row"><div><span class="uv-k">Username</span><span class="uv-v">krishna@example.com</span></div><div class="uv-acts"><span><svg class="uv-ic"><use href="#i-copy"/></svg></span></div></div>
+        <div class="uv-row"><div><span class="uv-k">Password</span><span class="uv-v uv-mono">••••••••••••••</span></div><div class="uv-acts"><span><svg class="uv-ic"><use href="#i-eye"/></svg></span><span><svg class="uv-ic"><use href="#i-copy"/></svg></span></div></div>
+        <div class="uv-row"><div><span class="uv-k">Strength</span><span class="uv-tag">Strong</span></div><div class="uv-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+        <div class="uv-row"><div><span class="uv-k">Last changed</span><span class="uv-v">3 days ago</span></div></div>
+        <div class="uv-foot"><div class="uv-btn">Edit</div><div class="uv-btn ghost">Delete</div></div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<figure class="uv-fig">
+  <figcaption><strong>3. New entry and generator</strong>The generator sits beside the form, so creating a strong password is the easy path. Length, character options, and a live strength reading are all visible at once.</figcaption>
+  <div class="uv-frame" aria-hidden="true">
+    <div class="uv-bar"><i></i><i></i><i></i><span>UVault</span></div>
+    <div class="uv-split add">
+      <div class="uv-form">
+        <h4>New entry</h4>
+        <span class="uv-label" style="margin-top:0">Name</span><div class="uv-input" style="letter-spacing:0">GitHub</div>
+        <span class="uv-label">Username</span><div class="uv-input" style="letter-spacing:0">krishna@example.com</div>
+        <span class="uv-label">Password</span><div class="uv-input focus">••••••••••••••<small>Show</small></div>
+        <div class="uv-foot"><div class="uv-btn">Save entry</div><div class="uv-btn ghost">Cancel</div></div>
+      </div>
+      <div class="uv-gen">
+        <h4>Password generator</h4>
+        <div class="uv-pre uv-mono">orbit-maple-cargo-lunar-84</div>
+        <div class="uv-meter" style="width:100%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="uv-seg"><span class="on">Passphrase</span><span>Random</span></div>
+        <span class="uv-k">Length: 24</span>
+        <div class="uv-slider"><b></b><em></em></div>
+        <div class="uv-tog">Numbers<div class="uv-sw on"></div></div>
+        <div class="uv-tog">Symbols<div class="uv-sw"></div></div>
+        <div class="uv-btn ghost" style="display:flex;gap:8px;justify-content:center;align-items:center"><svg class="uv-ic"><use href="#i-refresh"/></svg>Generate another</div>
+      </div>
+    </div>
+  </div>
+</figure>
+
       </section>
 
       <section>
@@ -77,7 +163,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><p><a href="mailto:krishnaraju0807@gmail.com">krishnaraju0807@gmail.com</a></p></div>
+    <div class="wrap"><p><a href="mailto:krishnaraju4867@gmail.com">krishnaraju4867@gmail.com</a></p></div>
   </footer>
 </body>
 </html>
