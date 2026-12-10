@@ -185,7 +185,7 @@ h2 {
 .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 
 .highlights { padding-top: 40px; }
-.highlights ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.highlights ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .highlights li { padding-top: 16px; border-top: 2px solid var(--line); }
 .highlights strong { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; }
 .highlights span { display: block; margin-top: 4px; color: var(--muted); font-size: 0.95rem; }
@@ -204,7 +204,7 @@ h2 {
 .principles span { color: var(--muted); }
 
 @media (max-width: 760px) {
-  .highlights ul { grid-template-columns: 1fr 1fr; }
+  .highlights ul { grid-template-columns: 1fr; }
   .principles { grid-template-columns: 1fr; gap: 24px; }
   .thumb { max-width: 280px; }
 }
