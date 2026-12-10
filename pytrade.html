@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PyTrade – Krishna Raju</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pytrade-ui.css">
 </head>
 <body>
   <header class="site-header">
@@ -24,52 +24,109 @@
 
   <main class="case">
     <div class="wrap case-head">
-      <!-- HOW TO USE: copy this file (e.g. doordash-promos.html), replace every EDIT note, then link it from index.html. -->
-      <h1>EDIT (working title): PyTrade, a deep learning pipeline for financial data</h1>
-      <p class="lede">A Python and TensorFlow pipeline that pulls, cleans, and normalizes financial data and feeds it to a deep learning model, with a desktop interface built in Tkinter. Top finalist for Most Innovative Use of AI at UofT Hacks. EDIT: add who it was for.</p>
+      <h1>PyTrade: AI market insights, made easy to read</h1>
+      <p class="lede">A deep learning app that pulls market data, runs it through a TensorFlow model, and turns the result into a clear, easy-to-read prediction. Built at UofT Hacks, where it was a top finalist for Most Innovative Use of AI.</p>
 
-      <dl class="facts">
-        <div><dt>Role</dt><dd>EDIT</dd></div>
-        <div><dt>Timeline</dt><dd>EDIT</dd></div>
-        <div><dt>Tools</dt><dd>Python, TensorFlow, Tkinter</dd></div>
-        <div><dt>Team</dt><dd>EDIT</dd></div>
+      <dl class="facts" style="grid-template-columns: 1fr">
+        <div><dt>Tools</dt><dd>Python, TensorFlow, Tkinter, TD Ameritrade API, PyInstaller, Figma, Claude</dd></div>
       </dl>
     </div>
 
     <div class="wrap">
       <section>
         <h2>The problem</h2>
-        <div class="prose"><p>EDIT: Who was this for and what problem did it solve? Hackathon projects are often engineering-first, so explain the user need clearly.</p></div>
+        <div class="prose"><p>Financial data is hard to read: endless tables of numbers and charts packed with indicators. Even a very good model is not much use if people cannot understand what it is telling them. The goal was to take a deep learning model and make its answer clear at a glance.</p></div>
       </section>
 
       <section>
-        <h2>What I learned from research</h2>
-        <div class="prose"><p>EDIT: What did you learn about users, even from quick tests with teammates or other attendees? If research was thin, say so honestly.</p></div>
-        <div class="slot">Replace with a research image: interview notes, a journey map, or a key quote.</div>
+        <h2>Who it’s for</h2>
+        <div class="prose"><p>Everyday people who are curious about the market but do not want to read raw data or write code. They want to type a ticker, see what the model thinks, and understand why in plain language.</p></div>
       </section>
 
       <section>
-        <h2>Options I explored and cut</h2>
-        <div class="prose"><p>EDIT: Interface or feature directions you dropped under time pressure, and why.</p></div>
-        <div class="slot">Replace with sketches or early Figma frames.</div>
+        <h2>Options I explored</h2>
+        <div class="prose">
+          <p>Many market tools are built for professional traders, with dense screens full of indicators, order books, and tabs. That is powerful, but overwhelming for a newcomer.</p>
+          <p>I took a different approach: one ticker, one clear answer, one chart. Behind the scenes the app retrieves, cleans, and normalizes the market data so users never have to, and it ships as a single desktop app built with Tkinter and PyInstaller.</p>
+        </div>
       </section>
 
       <section>
-        <h2>The final design</h2>
-        <div class="prose"><p>What shipped: a data pipeline that retrieves and sanitizes financial data through the TD Ameritrade API, a TensorFlow model tuned to 88.6% prediction accuracy, and a Tkinter interface packaged with PyInstaller. EDIT: add screenshots of the interface, then explain what you would redesign now with more time.</p></div>
-        <!-- EDIT: paste a Figma embed here. In Figma: Share > Get embed code. Example:
-        <iframe style="border:1px solid #d3dcde" width="100%" height="520" src="https://embed.figma.com/..." allowfullscreen></iframe> -->
-        <div class="slot">Replace with your clickable Figma prototype or a short screen recording.</div>
+        <h2>The design</h2>
+        <div class="prose"><p>Three screens of the prototype cover the whole experience: search, prediction, and a watchlist. Each has one job, plain labels, and clean spacing. Stocks, prices, and predictions shown are sample data.</p></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="t-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="t-up" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+</defs></svg>
+        <figure class="pt-fig">
+  <figcaption><strong>1. Search</strong>One box and one question. Type a ticker, or pick a recent one, and the model does the rest.</figcaption>
+  <div class="pt-frame" aria-hidden="true">
+    <div class="pt-bar"><i></i><i></i><i></i><span>PyTrade</span></div>
+    <div class="pt-center">
+      <h4>What would you like to explore?</h4>
+      <p>Enter a stock ticker to see what the model thinks.</p>
+      <div class="pt-search"><div class="pt-field"><svg class="pt-ic"><use href="#t-search"/></svg>AAPL</div><span class="pt-btn">Predict</span></div>
+      <div class="pt-chips"><span>AAPL</span><span>MSFT</span><span>TSLA</span><span>NVDA</span></div>
+      <div class="pt-recent"><h5>Recent</h5>
+        <div class="pt-item"><div class="pt-tk">MSFT</div><div><b>Microsoft</b><small>Checked yesterday</small></div><span class="pt-pill up">Likely up</span></div>
+        <div class="pt-item"><div class="pt-tk">TSLA</div><div><b>Tesla</b><small>Checked 2 days ago</small></div><span class="pt-pill down">Likely down</span></div>
+      </div>
+    </div>
+  </div>
+</figure>
+        <figure class="pt-fig">
+  <figcaption><strong>2. Prediction</strong>The chart shows the past and the forecast side by side, and a plain-language answer sits next to it.</figcaption>
+  <div class="pt-frame" aria-hidden="true">
+    <div class="pt-bar"><i></i><i></i><i></i><span>PyTrade</span></div>
+    <div class="pt-two">
+      <div class="pt-card">
+        <div class="pt-top"><div><h4>AAPL</h4><small>Apple Inc.</small></div><div><div class="pt-price">$189.42</div><span class="up-t">+1.2% today</span></div></div>
+        <div class="pt-chips" style="justify-content:flex-start;margin:4px 0 8px"><span>1W</span><span>1M</span><span class="on">3M</span><span>1Y</span></div>
+        <svg class="pt-chart" viewBox="0 0 600 240" role="img" aria-hidden="true">
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3df5" stop-opacity=".22"/><stop offset="1" stop-color="#5b3df5" stop-opacity="0"/></linearGradient></defs>
+  <line x1="0" x2="600" y1="40" y2="40" stroke="#e6e4f2" stroke-width="1"/><line x1="0" x2="600" y1="90" y2="90" stroke="#e6e4f2" stroke-width="1"/><line x1="0" x2="600" y1="140" y2="140" stroke="#e6e4f2" stroke-width="1"/><line x1="0" x2="600" y1="190" y2="190" stroke="#e6e4f2" stroke-width="1"/>
+  <polygon points="0,215 0,172.0 10,168.1 20,165.8 30,168.9 40,165.2 50,162.1 60,160.3 70,152.3 80,149.3 90,148.1 100,149.3 110,140.0 120,133.8 130,124.5 140,125.9 150,125.6 160,115.5 170,119.6 180,123.4 190,122.5 200,121.0 210,112.7 220,102.2 230,99.4 240,89.6 250,81.8 260,74.7 270,64.4 280,60.7 290,60.0 300,61.9 310,60.0 320,60.0 330,60.0 340,60.0 350,60.0 360,60.0 370,64.3 380,68.5 390,70.4 400,70.3 400,215" fill="url(#pg)"/>
+  <polygon points="400,66.3 410,62.8 420,59.6 430,55.5 440,54.1 450,51.3 460,50.3 470,47.5 480,46.9 490,45.9 500,41.5 510,37.9 520,37.2 530,34.7 540,34.2 550,31.4 560,27.3 570,25.4 580,24.1 590,20.8 600,16.7 600,76.7 590,78.2 580,78.9 570,77.6 560,76.9 550,78.4 540,78.6 530,76.5 520,76.4 510,74.5 500,75.5 490,77.3 480,75.7 470,73.7 460,73.9 450,72.3 440,72.5 430,71.3 420,72.8 410,73.4 400,74.3" fill="#1faf7a" opacity=".14"/>
+  <polyline points="0,172.0 10,168.1 20,165.8 30,168.9 40,165.2 50,162.1 60,160.3 70,152.3 80,149.3 90,148.1 100,149.3 110,140.0 120,133.8 130,124.5 140,125.9 150,125.6 160,115.5 170,119.6 180,123.4 190,122.5 200,121.0 210,112.7 220,102.2 230,99.4 240,89.6 250,81.8 260,74.7 270,64.4 280,60.7 290,60.0 300,61.9 310,60.0 320,60.0 330,60.0 340,60.0 350,60.0 360,60.0 370,64.3 380,68.5 390,70.4 400,70.3" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="400,70.3 410,68.1 420,66.2 430,63.4 440,63.3 450,61.8 460,62.1 470,60.6 480,61.3 490,61.6 500,58.5 510,56.2 520,56.8 530,55.6 540,56.4 550,54.9 560,52.1 570,51.5 580,51.5 590,49.5 600,46.7" fill="none" stroke="#1faf7a" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <line x1="400" x2="400" y1="20" y2="215" stroke="#c9c5e6" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="400" cy="70.3" r="5.5" fill="#fff" stroke="#5b3df5" stroke-width="3"/>
+  <text x="392" y="232" text-anchor="end" font-size="12" fill="#6b6a85">Past 3 months</text>
+  <text x="408" y="232" font-size="12" fill="#1faf7a" font-weight="600">Model forecast</text>
+</svg>
+        <div class="pt-stats"><div><small>Open</small><b>$187.60</b></div><div><small>High</small><b>$190.15</b></div><div><small>Low</small><b>$186.90</b></div><div><small>Volume</small><b>52.3M</b></div></div>
+      </div>
+      <div class="pt-card">
+        <span class="pt-label">Model outlook</span>
+        <div class="pt-outlook"><svg class="pt-ic"><use href="#t-up"/></svg>Likely to rise</div>
+        <span class="pt-label">Confidence</span>
+        <div class="pt-meter"><b></b></div><div class="up-t" style="font-size:14px">82%</div>
+        <div class="pt-why">Based on recent price and volume trends over the past 3 months.</div>
+        <span class="pt-btn full">Add to watchlist</span>
+        <p class="pt-note" style="margin-top:12px">Sample data. For learning only, not financial advice.</p>
+      </div>
+    </div>
+  </div>
+</figure>
+        <figure class="pt-fig">
+  <figcaption><strong>3. Watchlist</strong>Every stock you follow, with a tiny trend line and a simple label, so you can scan the list in seconds.</figcaption>
+  <div class="pt-frame" aria-hidden="true">
+    <div class="pt-bar"><i></i><i></i><i></i><span>PyTrade</span></div>
+    <div class="pt-list"><h4>Your watchlist</h4>
+      <div class="pt-row head"><span>Stock</span><span>Trend</span><span>Price</span><span>Today</span><span>Outlook</span></div>
+      <div class="pt-row"><div class="pt-name"><div class="pt-tk">AAPL</div><div><b>AAPL</b><small>Apple Inc.</small></div></div><svg class="spark" viewBox="0 0 100 32" aria-hidden="true"><polyline points="0,20.0 5,21.9 10,22.4 16,23.4 21,25.3 26,23.0 31,23.2 36,25.1 42,26.8 47,26.6 52,23.7 57,22.5 62,24.9 68,21.7 73,19.8 78,22.0 83,21.0 88,18.4 94,16.6 99,18.5" fill="none" stroke="#1faf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>$189.42</b><span class="up-t">+1.2%</span><span class="pt-pill up">Likely up</span></div><div class="pt-row"><div class="pt-name"><div class="pt-tk">MSFT</div><div><b>MSFT</b><small>Microsoft</small></div></div><svg class="spark" viewBox="0 0 100 32" aria-hidden="true"><polyline points="0,20.0 5,17.4 10,18.1 16,18.4 21,17.8 26,15.5 31,16.9 36,18.3 42,17.9 47,17.4 52,15.2 57,11.6 62,10.2 68,10.3 73,7.0 78,8.4 83,6.2 88,4.0 94,3.0 99,5.7" fill="none" stroke="#1faf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>$412.10</b><span class="up-t">+0.8%</span><span class="pt-pill up">Likely up</span></div><div class="pt-row"><div class="pt-name"><div class="pt-tk">TSLA</div><div><b>TSLA</b><small>Tesla</small></div></div><svg class="spark" viewBox="0 0 100 32" aria-hidden="true"><polyline points="0,20.0 5,23.6 10,22.0 16,19.7 21,23.6 26,22.3 31,20.5 36,22.2 42,21.9 47,25.1 52,24.1 57,27.7 62,27.3 68,28.6 73,29.0 78,29.0 83,29.0 88,29.0 94,26.8 99,29.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>$241.55</b><span class="down-t">-2.1%</span><span class="pt-pill down">Likely down</span></div><div class="pt-row"><div class="pt-name"><div class="pt-tk">NVDA</div><div><b>NVDA</b><small>NVIDIA</small></div></div><svg class="spark" viewBox="0 0 100 32" aria-hidden="true"><polyline points="0,20.0 5,22.7 10,25.6 16,28.1 21,25.4 26,26.0 31,25.5 36,25.7 42,23.4 47,21.4 52,21.0 57,19.3 62,19.0 68,15.9 73,13.3 78,14.6 83,14.1 88,14.2 94,15.7 99,14.8" fill="none" stroke="#6b6a85" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>$498.30</b><span class="up-t">+0.3%</span><span class="pt-pill flat">Steady</span></div><div class="pt-row"><div class="pt-name"><div class="pt-tk">AMZN</div><div><b>AMZN</b><small>Amazon</small></div></div><svg class="spark" viewBox="0 0 100 32" aria-hidden="true"><polyline points="0,20.0 5,20.8 10,22.3 16,19.7 21,22.3 26,19.7 31,20.2 36,17.0 42,18.1 47,15.2 52,16.0 57,16.8 62,17.9 68,16.9 73,18.7 78,21.2 83,18.1 88,17.6 94,20.0 99,20.9" fill="none" stroke="#1faf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>$146.80</b><span class="up-t">+1.5%</span><span class="pt-pill up">Likely up</span></div>
+    </div>
+  </div>
+</figure>
       </section>
 
       <section>
         <h2>How I used AI</h2>
-        <div class="prose"><p>EDIT: PyTrade is your strongest AI story. Explain what the 88.6% accuracy actually measures, since interviewers will ask, and cover what the model got wrong and how a user should be told about its limits.</p></div>
-      </section>
-
-      <section>
-        <h2>Outcome and what I’d change</h2>
-        <div class="prose"><p>EDIT: How judges and users reacted, and one thing you would change.</p></div>
+        <div class="prose">
+          <p>AI was both the product and the way I designed it. The product runs on a TensorFlow deep learning model that I trained and tuned to reach 88.6% prediction accuracy, and the interface exists to make its output easy to understand.</p>
+          <p>For the prototype, I described each screen in plain language and used Claude to explore layouts and generate the screens, then refined spacing, colors, and details in Figma so the three screens feel like one product.</p>
+          <p>AI gave me speed, but the judgment stayed with me. I reviewed every result and simplified anything that looked generic or crowded. I also chose to show the model’s confidence next to every prediction, so the interface is honest about what the model does and does not know.</p>
+        </div>
       </section>
 
       <a class="back" href="index.html#work">Back to all work</a>
