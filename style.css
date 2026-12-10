@@ -58,7 +58,7 @@ a:focus-visible, button:focus-visible {
 .site-header nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 /* Hero */
-.hero { padding: 72px 0 24px; }
+.hero { padding: 72px 0 32px; }
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 700;
@@ -96,12 +96,12 @@ a:focus-visible, button:focus-visible {
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
 /* Sections */
-section { padding: 72px 0 0; }
+section { padding: 112px 0 0; }
 h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
   letter-spacing: -0.01em;
-  margin: 0 0 24px;
+  margin: 0 0 32px;
 }
 
 /* Work list */
@@ -111,7 +111,7 @@ h2 {
   grid-template-columns: 200px 1.1fr 1.6fr 0.7fr;
   align-items: center;
   gap: 24px;
-  padding: 28px 0;
+  padding: 32px 0;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
@@ -124,7 +124,7 @@ h2 {
 /* About + footer */
 .prose { max-width: 62ch; }
 .prose p { margin: 0 0 1em; }
-.site-footer { padding: 72px 0 56px; color: var(--muted); }
+.site-footer { padding: 112px 0 72px; color: var(--muted); }
 .site-footer a { color: var(--ink); }
 
 /* Case study */
@@ -184,7 +184,7 @@ h2 {
 .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 
-.highlights { padding-top: 40px; }
+.highlights { padding-top: 72px; }
 .highlights ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .highlights li { padding-top: 16px; border-top: 2px solid var(--line); }
 .highlights strong { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; }
@@ -199,7 +199,7 @@ h2 {
 .thumb .bt { height: 10px; width: 100%; border-radius: 4px; background: #5b3df5; }
 .thumb.empty { background: transparent; border: 2px dashed var(--line); color: var(--muted); font-size: 0.9rem; }
 
-.principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
 .principles strong { display: block; font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 6px; }
 .principles span { color: var(--muted); }
 
@@ -212,3 +212,9 @@ h2 {
 .thumb .shop { width: 66%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .thumb .shop em { height: 34px; border-radius: 6px; background: linear-gradient(#ece8ff 0 60%, #fff 60%); box-shadow: 0 4px 10px rgba(40, 30, 120, 0.12); }
 .thumb svg { display: block; }
+
+@media (max-width: 760px) {
+  section { padding-top: 80px; }
+  .highlights { padding-top: 56px; }
+  .site-footer { padding-top: 80px; }
+}
