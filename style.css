@@ -96,7 +96,7 @@ a:focus-visible, button:focus-visible {
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
 /* Sections */
-section { padding: 112px 0 0; }
+section.wrap { padding-top: 112px; }
 h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
@@ -184,7 +184,7 @@ h2 {
 .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 
-.highlights { padding-top: 72px; }
+section.highlights { padding-top: 72px; }
 .highlights ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .highlights li { padding-top: 16px; border-top: 2px solid var(--line); }
 .highlights strong { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; }
@@ -214,7 +214,7 @@ h2 {
 .thumb svg { display: block; }
 
 @media (max-width: 760px) {
-  section { padding-top: 80px; }
-  .highlights { padding-top: 56px; }
+  section.wrap { padding-top: 80px; }
+  section.highlights { padding-top: 56px; }
   .site-footer { padding-top: 80px; }
 }
