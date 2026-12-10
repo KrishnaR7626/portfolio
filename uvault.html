@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UVault – Krishna Raju</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,44 +24,40 @@
 
   <main class="case">
     <div class="wrap case-head">
-      <!-- HOW TO USE: copy this file (e.g. doordash-promos.html), replace every EDIT note, then link it from index.html. -->
-      <h1>EDIT (working title): UVault, a password manager redesigned for trust</h1>
-      <p class="lede">A desktop password manager I built with Python and PyQt5, encrypted with AES-GCM. This case study looks at it through a design lens: what the first build does, where it falls short for real users, and how I would redesign it. EDIT: update once the redesign is done.</p>
+      <h1>UVault: a password manager that is a breeze to use</h1>
+      <p class="lede">A desktop password manager designed to be clean, simple, and easy for anyone to pick up. Unlock it, find what you need, and get on with your day.</p>
 
-      <dl class="facts">
-        <div><dt>Role</dt><dd>Designer and developer</dd></div>
-        <div><dt>Timeline</dt><dd>EDIT</dd></div>
-        <div><dt>Tools</dt><dd>Python, PyQt5, Figma</dd></div>
-        <div><dt>Team</dt><dd>Solo</dd></div>
+      <dl class="facts" style="grid-template-columns: 1fr">
+        <div><dt>Tools</dt><dd>Python, PyQt5, Figma, Claude, Claude Code, v0, Figma Make, Snyk</dd></div>
       </dl>
     </div>
 
     <div class="wrap">
       <section>
         <h2>The problem</h2>
-        <div class="prose"><p>EDIT: Who is this for, and what makes people avoid or distrust password managers? Think about setup friction, fear of losing access, and not knowing what is protected. Your security background (Security+, CySA+) gives you a credible angle here.</p></div>
+        <div class="prose"><p>Password managers are meant to make life easier, but they can feel crowded and confusing, so people fall back on reusing passwords or keeping them in notes. I wanted UVault to feel the opposite: calm, clear, and easy from the first launch.</p></div>
       </section>
 
       <section>
-        <h2>What I learned from research</h2>
-        <div class="prose"><p>EDIT: Talk to 3 to 5 people about how they store passwords today and what stops them from using a manager. Add the two or three findings that changed your direction, with real quotes.</p></div>
-        <div class="slot">Replace with a research image: interview notes, a journey map, or a key quote.</div>
+        <h2>Research</h2>
+        <div class="prose">
+          <p>Why do people hesitate to use a password manager at all? A common theme is mistrust of large providers. High-profile data breaches and the negative press that follows them have made many people uneasy about handing their passwords to a company and hoping it keeps them safe.</p>
+          <p>That hesitation shaped the whole project. UVault needed to be easy to use and easy to believe in.</p>
+        </div>
       </section>
 
       <section>
-        <h2>Options I explored and cut</h2>
-        <div class="prose"><p>EDIT: Show two or three directions you rejected, for example different unlock and first-run flows, and why.</p></div>
-        <div class="slot">Replace with sketches or early Figma frames.</div>
+        <h2>Options I explored</h2>
+        <div class="prose">
+          <p>Most popular password managers work the same way: you create an account, your vault is stored on the company’s servers, and it syncs across your devices. That is convenient, but your passwords live somewhere you do not control. Some alternatives keep data on your device, but their interfaces can feel technical and dated.</p>
+          <p>I chose a different approach. UVault keeps everything local to your device, with no account to create and no cloud storage. Your passwords never leave your computer, so there is no company in the middle to trust, and a clean interface means local does not have to mean complicated. The trade-off is no automatic sync between devices, which I accepted to keep the experience simple.</p>
+        </div>
       </section>
 
       <section>
-        <h2>The final design</h2>
-        <div class="prose"><p>What exists today: a PyQt5 desktop app with a screen to create a new vault, a screen to unlock an existing one with a master password, and a table for adding, editing, and removing entries. Data is encrypted with AES-GCM using a key derived from the master password with scrypt. The app can also generate passwords and PINs, and I used Snyk static analysis during development to catch vulnerabilities. EDIT: add screenshots of the current build for a before and after. The redesigned screens are below.</p></div>
-        <!-- EDIT: paste a Figma embed here. In Figma: Share > Get embed code. Example:
-        <iframe style="border:1px solid #d3dcde" width="100%" height="520" src="https://embed.figma.com/..." allowfullscreen></iframe> -->
-        <p class="uv-note-top">Redesign concept: static mockups, not the running app. The notes under each screen are draft design rationale. EDIT: rewrite them in your own words.</p>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <h2>The design</h2>
+        <div class="prose"><p>The interface comes down to three screens: unlock, browse, and add. Each has one clear job, generous spacing, and an obvious next step.</p></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -74,7 +69,7 @@
 </svg>
 
 <figure class="uv-fig">
-  <figcaption><strong>1. Unlock</strong>One field, one action. The screen says plainly that a forgotten master password cannot be recovered, so nobody finds that out too late.</figcaption>
+  <figcaption><strong>1. Unlock</strong>One field and one button. Nothing else to figure out.</figcaption>
   <div class="uv-frame" aria-hidden="true">
     <div class="uv-bar"><i></i><i></i><i></i><span>UVault</span></div>
     <div class="uv-center">
@@ -93,7 +88,7 @@
 </figure>
 
 <figure class="uv-fig">
-  <figcaption><strong>2. Your vault</strong>Search and filters on the left, details on the right. Passwords stay hidden until you ask, and a strength meter shows which ones need attention.</figcaption>
+  <figcaption><strong>2. Your vault</strong>Search and filters on the left, details on the right. Copy a login in one click.</figcaption>
   <div class="uv-frame" aria-hidden="true">
     <div class="uv-bar"><i></i><i></i><i></i><span>UVault</span></div>
     <div class="uv-split">
@@ -120,7 +115,7 @@
 </figure>
 
 <figure class="uv-fig">
-  <figcaption><strong>3. New entry and generator</strong>The generator sits beside the form, so creating a strong password is the easy path. Length, character options, and a live strength reading are all visible at once.</figcaption>
+  <figcaption><strong>3. New entry and generator</strong>The generator sits right beside the form, so a strong password takes one click.</figcaption>
   <div class="uv-frame" aria-hidden="true">
     <div class="uv-bar"><i></i><i></i><i></i><span>UVault</span></div>
     <div class="uv-split add">
@@ -145,17 +140,14 @@
     </div>
   </div>
 </figure>
-
       </section>
 
       <section>
         <h2>How I used AI</h2>
-        <div class="prose"><p>EDIT: Be specific about where AI helped, such as exploring layouts or prototyping the redesign. Security code is a great place to show judgment: where did AI output need review or correction, how did you catch it, and what did you do instead?</p></div>
-      </section>
-
-      <section>
-        <h2>Outcome and what I’d change</h2>
-        <div class="prose"><p>EDIT: What testers said when they tried the redesign, and one honest thing you would do differently. If it is a learning project, say so plainly.</p></div>
+        <div class="prose">
+          <p>AI was part of the design from the start. I used Claude to explore layouts and turn ideas into the mockups above, and UI-focused tools like v0 and Figma Make to try quick variations before settling on a direction. Claude Code helped with the application code. I reviewed everything myself and kept only what was clean and easy to follow.</p>
+          <p>Snyk runs automatic, AI-assisted security checks on the code as I build, flagging vulnerabilities early so I can fix them without slowing down.</p>
+        </div>
       </section>
 
       <a class="back" href="index.html#work">Back to all work</a>
