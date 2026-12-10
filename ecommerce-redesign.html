@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Storefront and merchant admin redesign – Krishna Raju</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="store-ui.css">
 </head>
 <body>
   <header class="site-header">
@@ -24,52 +24,104 @@
 
   <main class="case">
     <div class="wrap case-head">
-      <!-- HOW TO USE: copy this file (e.g. doordash-promos.html), replace every EDIT note, then link it from index.html. -->
-      <h1>EDIT (working title): Rethinking a storefront and its merchant admin</h1>
-      <p class="lede">EDIT: A redesign of an ecommerce project I built, covering both the shopper storefront and the merchant admin panel. Fill in after your audit.</p>
+      <h1>Storefront and merchant admin, redesigned to be simple to use</h1>
+      <p class="lede">A full-stack ecommerce app I built with a shopper storefront and a merchant admin panel. This redesign gives both sides clean screens and clear next steps.</p>
 
-      <dl class="facts">
-        <div><dt>Role</dt><dd>Designer and developer</dd></div>
-        <div><dt>Timeline</dt><dd>EDIT</dd></div>
-        <div><dt>Tools</dt><dd>Figma, Claude Code</dd></div>
-        <div><dt>Team</dt><dd>Solo</dd></div>
+      <dl class="facts" style="grid-template-columns: 1fr">
+        <div><dt>Tools</dt><dd>Next.js, React, MongoDB, Figma, Claude</dd></div>
       </dl>
     </div>
 
     <div class="wrap">
       <section>
         <h2>The problem</h2>
-        <div class="prose"><p>EDIT: Audit your original build. Where do the shopper flow and the admin panel confuse people? Screenshot the “before” and name 2 or 3 concrete problems.</p></div>
+        <div class="prose"><p>Online shopping should feel effortless, and running a small shop should too. My original build got the features working first: products, categories, a cart, checkout, and an admin for managing orders. This redesign gives the interface the same attention.</p></div>
       </section>
 
       <section>
-        <h2>What I learned from research</h2>
-        <div class="prose"><p>EDIT: Watch 3 people use the original (a shopper and a merchant-style user) and note where they hesitate. Include real quotes.</p></div>
-        <div class="slot">Replace with a research image: interview notes, a journey map, or a key quote.</div>
+        <h2>Who it’s for</h2>
+        <div class="prose">
+          <p>Shoppers want to find something, add it to the cart, and pay in as few steps as possible. Long or confusing checkouts are a well-known reason people give up on a purchase.</p>
+          <p>Merchants want to see what needs attention right now: which orders are new, what needs shipping, and what has already gone out.</p>
+        </div>
       </section>
 
       <section>
-        <h2>Options I explored and cut</h2>
-        <div class="prose"><p>EDIT: Directions you rejected for the storefront and the admin, and why.</p></div>
-        <div class="slot">Replace with sketches or early Figma frames.</div>
+        <h2>Options I explored</h2>
+        <div class="prose">
+          <p>Large ecommerce platforms are powerful, but they can be busy, with dense menus and settings most small shops never touch. A small shop does not need all of that.</p>
+          <p>I took a different approach and kept each side to the essentials. The storefront leads with products. Checkout is one page, with the cart and delivery details side by side, instead of a multi-step flow. The admin has just three areas: products, categories, and orders.</p>
+        </div>
       </section>
 
       <section>
-        <h2>The final design</h2>
-        <div class="prose"><p>EDIT: Show before and after, with the reasoning behind each change.</p></div>
-        <!-- EDIT: paste a Figma embed here. In Figma: Share > Get embed code. Example:
-        <iframe style="border:1px solid #d3dcde" width="100%" height="520" src="https://embed.figma.com/..." allowfullscreen></iframe> -->
-        <div class="slot">Replace with your clickable Figma prototype or a short screen recording.</div>
+        <h2>The design</h2>
+        <div class="prose"><p>Three screens cover the core of both sides: browsing, checking out, and managing orders. Each has clear labels, generous spacing, and one obvious next step.</p></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="s-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
+</defs></svg>
+        <figure class="st-fig">
+  <figcaption><strong>1. Storefront</strong>Products come first. A simple header, a few clear categories, and one featured item guide shoppers.</figcaption>
+  <div class="st-frame" aria-hidden="true">
+    <div class="st-bar"><i></i><i></i><i></i><span>shopfront.example.com</span></div>
+    <div class="st-head"><span class="st-logo">Shopfront</span><div class="st-nav"><span class="on">Home</span><span>Products</span><span>Categories</span></div>
+      <div class="st-right"><svg class="st-ic"><use href="#s-search"/></svg><span>Account</span><span class="st-cart"><svg class="st-ic"><use href="#s-cart"/></svg><b>2</b></span></div></div>
+    <div class="st-hero"><div><h4>Everyday essentials, made simple</h4><p>Find what you need in just a few clicks.</p><span class="st-btn">Shop new arrivals</span></div><div class="st-tile t1"></div></div>
+    <div class="st-row-chips"><div class="st-chips"><span class="on">All</span><span>Home</span><span>Tech</span><span>Bags</span><span>Stationery</span></div></div>
+    <div class="st-grid"><div class="st-card"><div class="st-tile t4"></div><b>Wireless Headphones</b><div class="st-price">$79.00<span class="st-add">+</span></div></div><div class="st-card"><div class="st-tile t2"></div><b>Ceramic Mug Set</b><div class="st-price">$24.00<span class="st-add">+</span></div></div><div class="st-card"><div class="st-tile t3"></div><b>Canvas Backpack</b><div class="st-price">$58.00<span class="st-add">+</span></div></div><div class="st-card"><div class="st-tile t1"></div><b>Desk Lamp</b><div class="st-price">$42.00<span class="st-add">+</span></div></div></div>
+  </div>
+</figure>
+        <figure class="st-fig">
+  <figcaption><strong>2. Cart and checkout</strong>Cart and delivery details sit side by side, with one clear button to finish.</figcaption>
+  <div class="st-frame" aria-hidden="true">
+    <div class="st-bar"><i></i><i></i><i></i><span>shopfront.example.com/cart</span></div>
+    <div class="st-two">
+      <div class="st-panel"><h4>Your cart</h4>
+        <div class="st-line"><div class="st-tile t4"></div><div><b>Wireless Headphones</b><small>Black</small></div><div class="st-qty"><span>&minus;</span>1<span>+</span></div><div class="st-amt">$79.00</div></div>
+        <div class="st-line"><div class="st-tile t3"></div><div><b>Canvas Backpack</b><small>Olive</small></div><div class="st-qty"><span>&minus;</span>1<span>+</span></div><div class="st-amt">$58.00</div></div>
+        <div class="st-sum" style="margin-top:12px"><span>Subtotal</span><span>$137.00</span></div>
+        <div class="st-sum"><span>Shipping</span><span>$5.00</span></div>
+        <div class="st-sum total"><span>Total</span><span>$142.00</span></div>
+      </div>
+      <div class="st-panel"><h4>Delivery details</h4>
+        <span class="st-label">Full name</span><div class="st-input">Alex Kim</div>
+        <span class="st-label">Email</span><div class="st-input">alex@example.com</div>
+        <span class="st-label">Street address</span><div class="st-input focus">12 Oak Street</div>
+        <div class="st-two-col"><div><span class="st-label">City</span><div class="st-input">Portland</div></div><div><span class="st-label">Postal code</span><div class="st-input">97201</div></div></div>
+        <span class="st-label">Country</span><div class="st-input">United States</div>
+        <span class="st-btn full">Place order</span>
+      </div>
+    </div>
+  </div>
+</figure>
+        <figure class="st-fig">
+  <figcaption><strong>3. Merchant admin</strong>Orders show their status at a glance, and the side panel holds everything needed to ship, including the courier and tracking number.</figcaption>
+  <div class="st-frame" aria-hidden="true">
+    <div class="st-bar"><i></i><i></i><i></i><span>admin.shopfront.example.com</span></div>
+    <div class="st-admin">
+      <div class="st-side"><span class="st-logo">Admin</span><span class="item">Products</span><span class="item">Categories</span><span class="item on">Orders</span></div>
+      <div class="st-main"><h4>Orders</h4>
+        <div class="st-chips"><span class="on">All</span><span>New</span><span>Shipped</span><span>Delivered</span></div>
+        <table class="st-table"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>
+          <tr class=""><td>#1045</td><td>Maya Patel</td><td>$58.00</td><td><span class="st-pill new">New</span></td></tr><tr class=""><td>#1044</td><td>Jordan Lee</td><td>$24.00</td><td><span class="st-pill new">New</span></td></tr><tr class=""><td>#1043</td><td>Sam Rivera</td><td>$79.00</td><td><span class="st-pill done">Delivered</span></td></tr><tr class="on"><td>#1042</td><td>Alex Kim</td><td>$142.00</td><td><span class="st-pill ship">Shipped</span></td></tr>
+        </tbody></table>
+      </div>
+      <div class="st-detail"><h4>Order #1042</h4>
+        <span class="st-label" style="margin-top:0">Customer</span><div>Alex Kim<br><span style="color:#6b6a85">12 Oak Street, Portland, United States</span></div>
+        <span class="st-label">Status</span><div class="st-input">Shipped</div>
+        <span class="st-label">Courier</span><div class="st-input">SwiftShip</div>
+        <span class="st-label">Tracking number</span><div class="st-input focus">SS-48213907</div>
+        <span class="st-btn full">Save changes</span>
+      </div>
+    </div>
+  </div>
+</figure>
       </section>
 
       <section>
         <h2>How I used AI</h2>
-        <div class="prose"><p>EDIT: Be specific about where AI helped and where it was wrong or generic, how you caught it, and what you did instead.</p></div>
-      </section>
-
-      <section>
-        <h2>Outcome and what I’d change</h2>
-        <div class="prose"><p>EDIT: What changed in testing, and one thing you would do differently.</p></div>
+        <div class="prose"><p>I used Claude to explore layouts and generate the mockups above, then refined the direction in Figma. I reviewed each result myself and kept only what was clean and easy to follow.</p></div>
       </section>
 
       <a class="back" href="index.html#work">Back to all work</a>
