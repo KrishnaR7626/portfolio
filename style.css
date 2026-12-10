@@ -208,3 +208,7 @@ h2 {
   .principles { grid-template-columns: 1fr; gap: 24px; }
   .thumb { max-width: 280px; }
 }
+
+.thumb .shop { width: 66%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.thumb .shop em { height: 34px; border-radius: 6px; background: linear-gradient(#ece8ff 0 60%, #fff 60%); box-shadow: 0 4px 10px rgba(40, 30, 120, 0.12); }
+.thumb svg { display: block; }
